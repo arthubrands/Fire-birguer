@@ -6,14 +6,14 @@
  */
 
 /** Número do WhatsApp que recebe os pedidos: DDI + DDD + número, só dígitos. */
-export const WHATSAPP_NUMBER = "5565999999999"; // CONFERIR
+export const WHATSAPP_NUMBER = "5566992197941";
 
 export const siteConfig = {
   name: "Fire Burger",
   tagline: "Hamburgueria Artesanal",
 
   /** Telefone exibido no site (formato livre). */
-  phoneDisplay: "(65) 99999-9999", // CONFERIR
+  phoneDisplay: "(66) 99219-7941",
 
   instagram: {
     handle: "@fireburger", // CONFERIR
