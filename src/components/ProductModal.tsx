@@ -9,7 +9,6 @@ import { formatBRL, roundMoney } from "@/lib/format";
 import { flyToCart } from "@/lib/motion";
 import { AddonPicker, AddonQty, toSelected } from "./AddonPicker";
 import { AnimatedNumber } from "./AnimatedNumber";
-import { FoodFx } from "./FoodFx";
 import { QtyStepper } from "./QtyStepper";
 import { SmartImage } from "./SmartImage";
 
@@ -63,7 +62,7 @@ export function ProductModal() {
           <X className="h-5 w-5" />
         </button>
 
-        <div ref={mediaRef} className="relative h-48 flex-none overflow-hidden sm:h-60 md:h-full">
+        <div ref={mediaRef} className="relative h-48 flex-none overflow-hidden bg-[#100e0c] sm:h-60 md:h-full">
           {(
             <>
               <SmartImage
@@ -71,9 +70,9 @@ export function ProductModal() {
                 alt={product.name}
                 illustration={product.illustration}
                 sizes="(max-width: 768px) 100vw, 380px"
+                fit="contain"
                 className="modal-photo h-full w-full"
               />
-              <FoodFx kind={product.illustration} />
               {selected.length > 0 && (
                 <div className="absolute inset-x-3 bottom-3 flex flex-wrap gap-1.5">
                   {selected.map((a) => (

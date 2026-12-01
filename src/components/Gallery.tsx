@@ -18,8 +18,9 @@ export function Gallery() {
                 src={src}
                 alt={`Foto ${i + 1} da galeria Fire Burger`}
                 illustration={art[i % art.length]}
+                fit="contain"
                 className="h-full w-full"
-                imgClassName="group-hover:scale-110 duration-[1200ms]"
+                imgClassName="group-hover:scale-105 duration-[1200ms]"
                 sizes="(max-width: 640px) 50vw, 25vw"
               />
             </Reveal>

@@ -12,7 +12,8 @@ export function About() {
             src={images.about}
             alt="Ambiente da Fire Burger"
             illustration="burger"
-            className="aspect-[4/5] rounded-[2rem] ring-1 ring-white/10 sm:aspect-[5/4] lg:aspect-[4/5]"
+            fit="contain"
+            className="aspect-[16/11] rounded-[2rem] ring-1 ring-white/10"
             sizes="(max-width: 1024px) 100vw, 600px"
           />
           <div className="absolute -bottom-6 -right-2 rounded-3xl bg-fire p-6 text-ink shadow-2xl sm:right-6">
