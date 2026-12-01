@@ -9,7 +9,6 @@ import { SectionTitle } from "./SectionTitle";
 export function MenuSection() {
   const [active, setActive] = useState<CategoryId>("lanches");
   const current = categories.find((c) => c.id === active)!;
-  const items = productsBy(active);
   const extras = active === "acai" ? acaiAddons : active === "lanches" || active === "combos" ? burgerAddons : [];
 
   return (
@@ -50,13 +49,25 @@ export function MenuSection() {
           <span className="font-semibold text-white">{current.label}:</span> {current.hint}
         </p>
 
-        <div key={active} className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4" role="tabpanel" data-testid="menu-grid">
-          {items.map((p, i) => (
-            <div key={p.id} className="hero-in" style={{ animationDelay: `${i * 60}ms` }}>
-              <ProductCard product={p} />
+        {/* todas as abas ficam montadas (fotos já carregadas); só a ativa aparece */}
+        {categories.map((c) => {
+          const on = c.id === active;
+          return (
+            <div
+              key={c.id}
+              className={`grid gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 ${on ? "" : "hidden"}`}
+              role="tabpanel"
+              aria-hidden={!on}
+              data-testid={on ? "menu-grid" : undefined}
+            >
+              {productsBy(c.id).map((p, i) => (
+                <div key={p.id} className="hero-in" style={{ animationDelay: `${i * 60}ms` }}>
+                  <ProductCard product={p} eager />
+                </div>
+              ))}
             </div>
-          ))}
-        </div>
+          );
+        })}
 
         {extras.length > 0 && (
           <div className="mt-10 rounded-3xl border border-white/[0.07] bg-graphite/60 p-6">

@@ -7,7 +7,6 @@ import { addonGroups, getProduct } from "@/data/menu";
 import { unitPrice } from "@/lib/cart";
 import { formatBRL, roundMoney } from "@/lib/format";
 import { flyToCart } from "@/lib/motion";
-import { AcaiCup } from "./AcaiCup";
 import { AddonPicker, AddonQty, toSelected } from "./AddonPicker";
 import { AnimatedNumber } from "./AnimatedNumber";
 import { FoodFx } from "./FoodFx";
@@ -65,11 +64,7 @@ export function ProductModal() {
         </button>
 
         <div ref={mediaRef} className="relative h-48 flex-none overflow-hidden sm:h-60 md:h-full">
-          {product.category === "acai" ? (
-            <div className="grid h-full place-items-center bg-[radial-gradient(circle_at_50%_60%,#3a1544,#140a17_75%)]">
-              <AcaiCup size={product.id.includes("500") ? "500" : "300"} toppings={addonQty} className="h-full max-h-[420px] w-full" />
-            </div>
-          ) : (
+          {(
             <>
               <SmartImage
                 src={product.image}
@@ -118,7 +113,7 @@ export function ProductModal() {
                 value={notes}
                 onChange={(e) => setNotes(e.target.value.slice(0, 200))}
                 rows={2}
-                placeholder={product.category === "bebidas" ? "Ex.: sabor guaraná, bem gelado" : "Ex.: sem cebola, ponto da carne bem passado"}
+                placeholder={product.category === "bebidas" ? "Ex.: sabor guaraná, bem gelado" : product.category === "acai" ? "Ex.: cobertura à parte" : product.category === "porcoes" ? "Ex.: bem sequinha" : "Ex.: sem cebola, ponto da carne bem passado"}
                 className="field resize-none"
                 data-testid="item-notes"
               />

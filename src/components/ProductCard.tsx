@@ -20,7 +20,7 @@ const idleMotion: Record<Product["illustration"], string> = {
   acai: "food-acai",
 };
 
-export function ProductCard({ product, featured = false }: { product: Product; featured?: boolean }) {
+export function ProductCard({ product, featured = false, eager = false }: { product: Product; featured?: boolean; eager?: boolean }) {
   const { openProduct, addItem } = useCart();
   const imgRef = useRef<HTMLButtonElement>(null);
   const customizable = Boolean(product.addonGroup);
@@ -47,7 +47,7 @@ export function ProductCard({ product, featured = false }: { product: Product; f
           <SmartImage
             src={product.image}
             alt={product.name}
-            illustration={product.illustration}
+            eager={eager}
             className={`food-photo ${featured ? "aspect-[4/3]" : "aspect-[16/11]"}`}
             imgClassName="food-img"
           />

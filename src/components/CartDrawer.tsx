@@ -10,10 +10,9 @@ import { formatBRL } from "@/lib/format";
 import { saveMyOrder, sendOrderToStore } from "@/lib/myOrders";
 import { newOrderCode, priceOrder, toOrderInput } from "@/lib/orders";
 import { buildOrderMessage, whatsappUrl } from "@/lib/whatsapp";
-import { WhatsAppIcon } from "./BrandIcons";
+import { FlameMark, WhatsAppIcon } from "./BrandIcons";
 import { CheckoutForm, validateCheckout } from "./CheckoutForm";
 import { AnimatedNumber } from "./AnimatedNumber";
-import { FoodArt } from "./FoodArt";
 import { SmartImage } from "./SmartImage";
 import { QtyStepper } from "./QtyStepper";
 
@@ -147,7 +146,7 @@ export function CartDrawer() {
         <div className="min-h-0 flex-1 overflow-y-auto">
           {step === "cart" && items.length === 0 && (
             <div className="flex h-full flex-col items-center justify-center gap-4 p-8 text-center">
-              <FoodArt kind="burger" className="h-40 w-56 opacity-80" />
+              <SmartImage src="/images/hero.jpg" alt="" className="h-40 w-40 rounded-full ring-2 ring-fire/30" sizes="160px" />
               <p className="font-display text-2xl uppercase">Carrinho vazio</p>
               <p className="text-smoke">Que tal começar por um Bacon BBQ ou pelo Fire Supremo?</p>
               <a href="/#cardapio" onClick={closeCart} className="btn-primary mt-2">
@@ -168,7 +167,7 @@ export function CartDrawer() {
                           <SmartImage src={p.image} alt="" illustration={p.illustration} className="h-16 w-16 flex-none rounded-xl" sizes="64px" />
                         ) : (
                           <div className="grid h-16 w-16 flex-none place-items-center rounded-xl bg-coal">
-                            <FoodArt kind="burger" className="h-14 w-14" />
+                            <FlameMark className="h-8 w-8 opacity-40" />
                           </div>
                         )}
                         <div className="min-w-0 flex-1">

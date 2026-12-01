@@ -7,7 +7,6 @@ import { acaiAddons, getProduct } from "@/data/menu";
 import { unitPrice } from "@/lib/cart";
 import { formatBRL } from "@/lib/format";
 import { flyToCart } from "@/lib/motion";
-import { AcaiCup } from "./AcaiCup";
 import { AddonPicker, AddonQty, toSelected } from "./AddonPicker";
 import { AnimatedNumber } from "./AnimatedNumber";
 import { Reveal } from "./Reveal";
@@ -62,14 +61,33 @@ export function AcaiShowcase() {
 
       <div className="section grid items-center gap-10 lg:grid-cols-[1fr_1fr] lg:gap-16">
         <Reveal className="sticky top-[68px] z-10 -mx-5 bg-gradient-to-b from-[#1b0a22] via-[#1b0a22]/95 to-transparent px-5 pb-4 lg:static lg:mx-0 lg:bg-none lg:p-0">
-          <div ref={cupRef} className="relative mx-auto h-[220px] w-full max-w-[460px] sm:h-[340px] lg:aspect-[5/6] lg:h-auto">
-            <AcaiCup size={size.ml} toppings={addonQty} className="h-full w-full drop-shadow-[0_30px_60px_rgba(177,76,209,0.35)]" />
-            {/* foto real do copo escolhido */}
-            <div key={product.id} className="chip-pop absolute -right-2 bottom-4 hidden w-32 sm:block overflow-hidden rounded-2xl border border-white/15 bg-ink shadow-2xl sm:w-40">
-              <SmartImage src={product.image} alt={product.name} illustration="acai" className="aspect-square" sizes="160px" />
-              <p className="px-3 py-2 text-xs font-bold">
-                {product.name} · <span className="text-fire">{formatBRL(product.price)}</span>
-              </p>
+          <div ref={cupRef} className="relative mx-auto w-full max-w-[560px]">
+            <div className="absolute inset-[6%] -z-10 animate-flicker rounded-full bg-[#b14cd1]/30 blur-[70px]" />
+            <div className="animate-float">
+              <div className="relative h-[220px] overflow-hidden rounded-[2rem] shadow-[0_30px_80px_-20px_rgba(177,76,209,0.55)] ring-1 ring-white/10 sm:h-[340px] lg:h-auto lg:aspect-[4/3]">
+                {/* fotos reais dos dois tamanhos, trocando com animação */}
+                {sizes.map((s) => {
+                  const p = getProduct(s.id)!;
+                  return (
+                    <div key={s.id} className={`hero-slide absolute inset-0 ${s.id === sizeId ? "is-active" : ""}`} aria-hidden={s.id !== sizeId}>
+                      <SmartImage src={p.image} alt={p.name} eager className="h-full w-full" sizes="(max-width: 1024px) 100vw, 560px" />
+                    </div>
+                  );
+                })}
+                <span key={product.id} className="chip-pop absolute left-4 top-4 rounded-full bg-ink/85 px-3 py-1.5 text-sm font-bold backdrop-blur">
+                  {product.name} · <span className="text-fire">{formatBRL(product.price)}</span>
+                </span>
+                {selected.length > 0 && (
+                  <div className="absolute inset-x-4 bottom-4 flex flex-wrap gap-1.5">
+                    {selected.map((a) => (
+                      <span key={`${a.id}-${a.qty}`} className="topping-drop rounded-full bg-fire px-3 py-1 text-xs font-extrabold text-ink shadow-lg">
+                        + {a.qty > 1 ? `${a.qty}x ` : ""}
+                        {a.name}
+                      </span>
+                    ))}
+                  </div>
+                )}
+              </div>
             </div>
           </div>
         </Reveal>
@@ -81,7 +99,7 @@ export function AcaiShowcase() {
           <h2 className="heading mt-4">
             Açaí cremoso, <span className="text-fire">do seu jeito</span>
           </h2>
-          <p className="mt-4 max-w-xl text-lg text-white/70">Escolha o tamanho e veja o copo encher. Cada cobertura cai por cima na hora.</p>
+          <p className="mt-4 max-w-xl text-lg text-white/70">Escolha o tamanho e turbine com as coberturas. O valor atualiza na hora.</p>
 
           <div className="mt-8 grid grid-cols-2 gap-3">
             {sizes.map((s) => {
