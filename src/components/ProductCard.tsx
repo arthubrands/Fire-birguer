@@ -48,7 +48,8 @@ export function ProductCard({ product, featured = false, eager = false }: { prod
             src={product.image}
             alt={product.name}
             eager={eager}
-            className={`food-photo ${featured ? "aspect-[4/3]" : "aspect-[16/11]"}`}
+            fit="contain"
+            className={`food-photo ${featured ? "aspect-[16/10]" : "aspect-[16/9]"}`}
             imgClassName="food-img"
           />
           <FoodFx kind={product.illustration} />
