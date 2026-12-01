@@ -1,6 +1,6 @@
 "use client";
 
-import { Layers, RotateCcw, ShoppingBag } from "lucide-react";
+import { RotateCcw, ShoppingBag } from "lucide-react";
 import { useMemo, useRef, useState } from "react";
 import { useCart } from "@/context/CartContext";
 import { burgerAddons, productsBy } from "@/data/menu";
@@ -9,14 +9,11 @@ import { formatBRL, roundMoney } from "@/lib/format";
 import { flyToCart } from "@/lib/motion";
 import { AddonPicker, AddonQty, toSelected } from "./AddonPicker";
 import { AnimatedNumber } from "./AnimatedNumber";
-import { BurgerStack, Layer, addonLayers } from "./BurgerStack";
 import { QtyStepper } from "./QtyStepper";
 import { Reveal } from "./Reveal";
 import { SectionTitle } from "./SectionTitle";
 import { SmartImage } from "./SmartImage";
 
-/** Até 3 camadas visíveis por adicional, para o desenho não ficar gigante. */
-const MAX_VISUAL = 3;
 
 export function BuildYourBurger() {
   const bases = productsBy("lanches");
@@ -25,19 +22,13 @@ export function BuildYourBurger() {
   const [addonQty, setAddonQty] = useState<AddonQty>({});
   const [qty, setQty] = useState(1);
   const [notes, setNotes] = useState("");
-  const [exploded, setExploded] = useState(false);
-  const stackRef = useRef<HTMLDivElement>(null);
+  const photoRef = useRef<HTMLDivElement>(null);
 
   const base = bases.find((b) => b.id === baseId)!;
   const selected = useMemo(() => toSelected(burgerAddons, addonQty), [addonQty]);
   const unit = unitPrice({ basePrice: base.price, addons: selected });
   const total = roundMoney(unit * qty);
 
-  // camadas extras na ordem em que os adicionais aparecem no cardápio
-  const extras = useMemo<Layer[]>(
-    () => selected.flatMap((a) => Array.from({ length: Math.min(MAX_VISUAL, a.qty) }, () => addonLayers[a.id] ?? []).flat()),
-    [selected],
-  );
 
   const reset = () => {
     setAddonQty({});
@@ -46,7 +37,7 @@ export function BuildYourBurger() {
   };
 
   const submit = () => {
-    flyToCart(stackRef.current, base.image);
+    flyToCart(photoRef.current, base.image);
     addItem({ productId: base.id, name: base.name, basePrice: base.price, addons: selected, qty, notes: notes.trim() });
     reset();
   };
@@ -58,36 +49,37 @@ export function BuildYourBurger() {
         <SectionTitle
           eyebrow="Monte seu hambúrguer"
           title={<>Do seu jeito, <span className="text-fire">camada por camada</span></>}
-          text="Escolha a base e veja cada ingrediente cair no lugar. O valor atualiza na hora."
+          text="Escolha a base, turbine com os adicionais e veja o valor atualizar na hora."
         />
 
         <div className="grid gap-8 lg:grid-cols-[1fr_1.1fr]">
           {/* montagem animada */}
           <Reveal className="sticky top-[68px] z-10 lg:top-24 lg:self-start">
-            <div className="relative overflow-hidden rounded-[2rem] border border-white/[0.07] bg-[radial-gradient(circle_at_50%_70%,#2b2219,#161616_70%)] shadow-[0_20px_40px_-10px_rgba(0,0,0,0.8)]">
-              <div className="grain absolute inset-0 opacity-50" />
-              <div className="relative flex items-center justify-between gap-3 p-4 pb-0 sm:p-6 sm:pb-0">
-                <div className="flex items-center gap-3">
-                  <SmartImage src={base.image} alt={base.name} illustration={base.illustration} className="h-11 w-11 flex-none rounded-full ring-2 ring-fire/60 sm:h-14 sm:w-14" sizes="56px" />
-                  <div>
-                    <p className="text-xs font-semibold text-smoke">Base escolhida</p>
-                    <h3 key={base.id} className="font-display text-2xl uppercase tracking-wide [animation:hero-in_.5s_ease_both]">
-                      {base.name}
-                    </h3>
+            <div className="relative overflow-hidden rounded-[2rem] border border-white/[0.07] bg-graphite shadow-[0_20px_40px_-10px_rgba(0,0,0,0.8)]">
+              {/* foto real do lanche escolhido; troca com animação ao mudar a base */}
+              <div ref={photoRef} className="relative h-[210px] sm:h-[320px] lg:aspect-[16/11] lg:h-auto">
+                {bases.map((b) => (
+                  <div key={b.id} className={`hero-slide absolute inset-0 ${b.id === baseId ? "is-active" : ""}`} aria-hidden={b.id !== baseId}>
+                    <SmartImage src={b.image} alt={b.name} eager className="h-full w-full" sizes="(max-width: 1024px) 100vw, 600px" />
                   </div>
+                ))}
+                <div className="pointer-events-none absolute inset-x-0 top-0 h-24 bg-gradient-to-b from-black/60 to-transparent" />
+                <div className="absolute left-4 top-4 sm:left-6 sm:top-5">
+                  <p className="text-xs font-semibold text-white/70">Base escolhida</p>
+                  <h3 key={base.id} className="font-display text-2xl uppercase tracking-wide drop-shadow-lg [animation:hero-in_.5s_ease_both] sm:text-3xl" data-testid="build-base-name">
+                    {base.name}
+                  </h3>
                 </div>
-                <button
-                  type="button"
-                  onClick={() => setExploded((v) => !v)}
-                  aria-pressed={exploded}
-                  className={`inline-flex items-center gap-2 rounded-full border px-4 py-2 text-sm font-bold transition ${exploded ? "border-fire bg-fire text-ink" : "border-white/15 hover:border-fire hover:text-fire"}`}
-                >
-                  <Layers className="h-4 w-4" /> {exploded ? "Juntar" : "Ver camadas"}
-                </button>
-              </div>
-
-              <div ref={stackRef} className="relative mx-auto h-[170px] w-full max-w-[420px] sm:h-[300px] lg:h-[380px]">
-                <BurgerStack base={baseId} extras={extras} exploded={exploded} className="h-full w-full" />
+                {selected.length > 0 && (
+                  <div className="absolute inset-x-4 bottom-4 flex flex-wrap gap-1.5 sm:inset-x-6" data-testid="build-chips">
+                    {selected.map((a) => (
+                      <span key={`${a.id}-${a.qty}`} className="topping-drop rounded-full bg-fire px-3 py-1 text-xs font-extrabold text-ink shadow-lg sm:text-sm">
+                        + {a.qty > 1 ? `${a.qty}x ` : ""}
+                        {a.name}
+                      </span>
+                    ))}
+                  </div>
+                )}
               </div>
 
               <div className="relative border-t border-white/10 bg-ink/40 px-5 py-3 backdrop-blur sm:p-6">
@@ -164,7 +156,8 @@ export function BuildYourBurger() {
             <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
               <QtyStepper value={qty} min={1} onChange={setQty} />
               <button type="button" onClick={submit} className="btn-primary flex-1" data-testid="build-add">
-                <ShoppingBag className="h-5 w-5" /> Adicionar ao carrinho • {formatBRL(total)}
+                <ShoppingBag className="h-5 w-5" /> <span className="sm:hidden">Adicionar</span>
+                <span className="hidden sm:inline">Adicionar ao carrinho</span> • <span className="whitespace-nowrap">{formatBRL(total)}</span>
               </button>
             </div>
           </Reveal>
