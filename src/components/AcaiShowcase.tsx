@@ -64,13 +64,13 @@ export function AcaiShowcase() {
           <div ref={cupRef} className="relative mx-auto w-full max-w-[560px]">
             <div className="absolute inset-[6%] -z-10 animate-flicker rounded-full bg-[#b14cd1]/30 blur-[70px]" />
             <div className="animate-float">
-              <div className="relative h-[220px] overflow-hidden rounded-[2rem] shadow-[0_30px_80px_-20px_rgba(177,76,209,0.55)] ring-1 ring-white/10 sm:h-[340px] lg:h-auto lg:aspect-[4/3]">
+              <div className="relative h-[200px] overflow-hidden rounded-[2rem] bg-[#100e0c] shadow-[0_30px_80px_-20px_rgba(177,76,209,0.55)] ring-1 ring-white/10 sm:h-[280px] lg:h-auto lg:aspect-[4/3]">
                 {/* fotos reais dos dois tamanhos, trocando com animação */}
                 {sizes.map((s) => {
                   const p = getProduct(s.id)!;
                   return (
                     <div key={s.id} className={`hero-slide absolute inset-0 ${s.id === sizeId ? "is-active" : ""}`} aria-hidden={s.id !== sizeId}>
-                      <SmartImage src={p.image} alt={p.name} eager className="h-full w-full" sizes="(max-width: 1024px) 100vw, 560px" />
+                      <SmartImage src={p.image} alt={p.name} eager fit="contain" className="h-full w-full" sizes="(max-width: 1024px) 100vw, 560px" />
                     </div>
                   );
                 })}

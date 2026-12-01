@@ -48,7 +48,7 @@ export function BuildYourBurger() {
       <div className="section relative">
         <SectionTitle
           eyebrow="Monte seu hambúrguer"
-          title={<>Do seu jeito, <span className="text-fire">camada por camada</span></>}
+          title={<>Do seu jeito, <span className="text-fire">do seu gosto</span></>}
           text="Escolha a base, turbine com os adicionais e veja o valor atualizar na hora."
         />
 
@@ -57,10 +57,10 @@ export function BuildYourBurger() {
           <Reveal className="sticky top-[68px] z-10 lg:top-24 lg:self-start">
             <div className="relative overflow-hidden rounded-[2rem] border border-white/[0.07] bg-graphite shadow-[0_20px_40px_-10px_rgba(0,0,0,0.8)]">
               {/* foto real do lanche escolhido; troca com animação ao mudar a base */}
-              <div ref={photoRef} className="relative h-[210px] sm:h-[320px] lg:aspect-[16/11] lg:h-auto">
+              <div ref={photoRef} className="relative h-[200px] bg-[#100e0c] sm:h-[280px] lg:aspect-[16/11] lg:h-auto">
                 {bases.map((b) => (
                   <div key={b.id} className={`hero-slide absolute inset-0 ${b.id === baseId ? "is-active" : ""}`} aria-hidden={b.id !== baseId}>
-                    <SmartImage src={b.image} alt={b.name} eager className="h-full w-full" sizes="(max-width: 1024px) 100vw, 600px" />
+                    <SmartImage src={b.image} alt={b.name} eager fit="contain" className="h-full w-full" sizes="(max-width: 1024px) 100vw, 600px" />
                   </div>
                 ))}
                 <div className="pointer-events-none absolute inset-x-0 top-0 h-24 bg-gradient-to-b from-black/60 to-transparent" />
