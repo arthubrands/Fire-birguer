@@ -3,6 +3,7 @@
 import { Bike, Clock, MapPin, Navigation, Phone, Store } from "lucide-react";
 import { useEffect, useState } from "react";
 import { siteConfig } from "@/config/site";
+import { formatBRL } from "@/lib/format";
 import { useOpenStatus } from "@/lib/hours";
 import { whatsappChatUrl } from "@/lib/whatsapp";
 import { WhatsAppIcon } from "./BrandIcons";
@@ -92,7 +93,10 @@ export function LocationHours() {
                 <Bike className="h-6 w-6 flex-none text-fire" />
                 <div>
                   <p className="font-bold">Entrega</p>
-                  <p className="text-sm text-smoke">{delivery.estimate}</p>
+                  <p className="text-sm text-smoke">
+                    {delivery.estimate}
+                    {delivery.fee !== null && <> · taxa {formatBRL(delivery.fee)}</>}
+                  </p>
                 </div>
               </div>
               <div className="flex items-center gap-3 rounded-2xl border border-white/[0.07] bg-graphite p-4">

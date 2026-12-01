@@ -46,7 +46,7 @@ export function Header() {
         </nav>
 
         <div className="flex items-center gap-2">
-          <a href="#cardapio" className="btn-primary hidden !px-5 !py-2.5 text-sm md:inline-flex">
+          <a href="/#cardapio" className="btn-primary hidden !px-5 !py-2.5 text-sm md:inline-flex">
             Pedir agora
           </a>
           <button
@@ -94,7 +94,7 @@ export function Header() {
               </li>
             ))}
             <li className="pt-2">
-              <a href="#cardapio" onClick={() => setMobileOpen(false)} className="btn-primary w-full">
+              <a href="/#cardapio" onClick={() => setMobileOpen(false)} className="btn-primary w-full">
                 Fazer meu pedido
               </a>
             </li>

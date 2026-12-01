@@ -101,11 +101,11 @@ export function Hero() {
           </p>
 
           <div className="hero-in mt-9 flex flex-col gap-3 sm:flex-row" style={{ animationDelay: "880ms" }}>
-            <a href="#cardapio" className="btn-primary btn-shine group text-base" data-testid="hero-order">
+            <a href="/#cardapio" className="btn-primary btn-shine group text-base" data-testid="hero-order">
               Fazer meu pedido
               <ArrowRight className="h-5 w-5 transition-transform group-hover:translate-x-1" />
             </a>
-            <a href="#cardapio" className="btn-ghost group text-base">
+            <a href="/#cardapio" className="btn-ghost group text-base">
               <UtensilsCrossed className="h-5 w-5 transition-transform duration-500 group-hover:rotate-[20deg]" />
               Conhecer cardápio
             </a>

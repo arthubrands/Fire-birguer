@@ -46,7 +46,7 @@ export const siteConfig = {
      * Taxa de entrega fixa em reais. Use null quando a taxa depender do bairro:
      * o pedido sai com "taxa de entrega a confirmar".
      */
-    fee: null as number | null, // CONFERIR
+    fee: 10 as number | null,
     estimate: "40 a 60 min", // CONFERIR
     pickupEstimate: "20 a 30 min", // CONFERIR
   },
@@ -56,11 +56,11 @@ export const siteConfig = {
 
 /** Links do menu de navegação. */
 export const navLinks = [
-  { href: "#cardapio", label: "Cardápio" },
-  { href: "#monte", label: "Monte o seu" },
-  { href: "#sobre", label: "Sobre" },
-  { href: "#galeria", label: "Galeria" },
-  { href: "#contato", label: "Horários e local" },
+  { href: "/#cardapio", label: "Cardápio" },
+  { href: "/#monte", label: "Monte o seu" },
+  { href: "/#acai", label: "Açaí" },
+  { href: "/#contato", label: "Horários e local" },
+  { href: "/meus-pedidos", label: "Meus pedidos" },
 ];
 
 export type SiteConfig = typeof siteConfig;

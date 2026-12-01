@@ -7,6 +7,8 @@ import { useCart } from "@/context/CartContext";
 import { getProduct } from "@/data/menu";
 import { CheckoutData, OrderMode, deliveryFeeFor, emptyCheckout, lineTotal, orderTotal, unitPrice } from "@/lib/cart";
 import { formatBRL } from "@/lib/format";
+import { saveMyOrder, sendOrderToStore } from "@/lib/myOrders";
+import { newOrderCode, priceOrder, toOrderInput } from "@/lib/orders";
 import { buildOrderMessage, whatsappUrl } from "@/lib/whatsapp";
 import { WhatsAppIcon } from "./BrandIcons";
 import { CheckoutForm, validateCheckout } from "./CheckoutForm";
@@ -23,7 +25,7 @@ export function CartDrawer() {
   const [step, setStep] = useState<Step>("cart");
   const [data, setData] = useState<CheckoutData>(emptyCheckout);
   const [errors, setErrors] = useState<Partial<Record<keyof CheckoutData, string>>>({});
-  const [sent, setSent] = useState<{ message: string; url: string } | null>(null);
+  const [sent, setSent] = useState<{ message: string; url: string; code: string } | null>(null);
   const [copied, setCopied] = useState(false);
   const [editingNote, setEditingNote] = useState<string | null>(null);
 
@@ -63,15 +65,21 @@ export function CartDrawer() {
       document.getElementById(`ck-${first}`)?.focus();
       return;
     }
-    const message = buildOrderMessage(items, data, fee);
+    const code = newOrderCode();
+    const message = buildOrderMessage(items, data, fee, code);
     const url = whatsappUrl(message);
+    // registra o pedido: no painel da loja e no histórico do cliente
+    const input = toOrderInput(code, items, data);
+    sendOrderToStore(input);
+    const priced = priceOrder(input);
+    if (!("error" in priced)) saveMyOrder({ ...priced, status: "novo", message, whatsappUrl: url });
     try {
       const { name, phone, mode, street, number, district, complement, reference, payment } = data;
       localStorage.setItem(CUSTOMER_KEY, JSON.stringify({ name, phone, mode, street, number, district, complement, reference, payment }));
     } catch {
       /* ignore */
     }
-    setSent({ message, url });
+    setSent({ message, url, code });
     setStep("done");
     try {
       window.open(url, "_blank", "noopener,noreferrer");
@@ -142,7 +150,7 @@ export function CartDrawer() {
               <FoodArt kind="burger" className="h-40 w-56 opacity-80" />
               <p className="font-display text-2xl uppercase">Carrinho vazio</p>
               <p className="text-smoke">Que tal começar por um Bacon BBQ ou pelo Fire Supremo?</p>
-              <a href="#cardapio" onClick={closeCart} className="btn-primary mt-2">
+              <a href="/#cardapio" onClick={closeCart} className="btn-primary mt-2">
                 Ver cardápio
               </a>
             </div>
@@ -257,12 +265,18 @@ export function CartDrawer() {
                   <Check className="h-8 w-8" strokeWidth={3} />
                 </span>
                 <p className="text-lg font-bold">Seu pedido foi montado!</p>
+                <p className="rounded-full bg-ink px-4 py-1.5 font-display text-xl tracking-widest text-fire" data-testid="order-code">
+                  Nº {sent.code}
+                </p>
                 <p className="text-sm text-smoke">
                   Abrimos o WhatsApp da Fire Burger com a mensagem pronta. É só tocar em <b className="text-white">enviar</b> por lá.
                 </p>
               </div>
               <a href={sent.url} target="_blank" rel="noopener noreferrer" className="mt-4 flex w-full items-center justify-center gap-2 rounded-full bg-[#25D366] px-6 py-3.5 font-bold uppercase text-white transition hover:brightness-110" data-testid="open-whatsapp">
                 <WhatsAppIcon className="h-5 w-5" /> Abrir WhatsApp
+              </a>
+              <a href="/meus-pedidos" onClick={closeCart} className="btn-ghost mt-3 w-full" data-testid="track-order">
+                Acompanhar em Meus pedidos
               </a>
               <button type="button" onClick={copy} className="btn-ghost mt-3 w-full">
                 <Copy className="h-4 w-4" /> {copied ? "Copiado!" : "Copiar mensagem"}

@@ -3,7 +3,7 @@ import { CartItem, CheckoutData, cartSubtotal, deliveryFeeFor, lineTotal, orderT
 import { formatBRL, parseBRL } from "./format";
 
 /** Monta a mensagem de pedido organizada para o WhatsApp. */
-export function buildOrderMessage(items: CartItem[], data: CheckoutData, fee: number | null = siteConfig.delivery.fee) {
+export function buildOrderMessage(items: CartItem[], data: CheckoutData, fee: number | null = siteConfig.delivery.fee, code?: string) {
   const L: string[] = [];
   const isDelivery = data.mode === "entrega";
   const subtotal = cartSubtotal(items);
@@ -11,6 +11,7 @@ export function buildOrderMessage(items: CartItem[], data: CheckoutData, fee: nu
   const total = orderTotal(items, data.mode, fee);
 
   L.push("🔥 *NOVO PEDIDO — FIRE BURGER*");
+  if (code) L.push(`🧾 *Pedido nº ${code}*`);
   L.push("");
   L.push(`👤 *Cliente:* ${data.name.trim()}`);
   L.push(`📱 *Telefone:* ${data.phone.trim()}`);
