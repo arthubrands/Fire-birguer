@@ -8,7 +8,10 @@ import { createHmac, timingSafeEqual } from "node:crypto";
 const COOKIE = "fb_admin";
 const MAX_AGE = 60 * 60 * 24 * 30; // 30 dias
 
-export const adminConfigured = () => (process.env.ADMIN_PASSWORD ?? "").length >= 6;
+/** A senha pode estar em ADMIN_PASSWORD ou em admin_fire (nome usado na Vercel deste projeto). */
+const adminPassword = () => process.env.ADMIN_PASSWORD || process.env.admin_fire || "";
+
+export const adminConfigured = () => adminPassword().length >= 6;
 
 const hmac = (key: string, data: string) => createHmac("sha256", key).update(data).digest("hex");
 
@@ -19,11 +22,11 @@ const safeEqual = (a: string, b: string) => {
 };
 
 /** Trocar a senha na Vercel derruba todas as sessões abertas. */
-const sessionToken = () => hmac(process.env.ADMIN_PASSWORD as string, "fire-burger-painel-v1");
+const sessionToken = () => hmac(adminPassword(), "fire-burger-painel-v1");
 
 export function checkPassword(password: unknown) {
   if (!adminConfigured() || typeof password !== "string") return false;
-  return safeEqual(hmac("fb-login", password), hmac("fb-login", process.env.ADMIN_PASSWORD as string));
+  return safeEqual(hmac("fb-login", password), hmac("fb-login", adminPassword()));
 }
 
 export function isAdmin(req: Request) {
